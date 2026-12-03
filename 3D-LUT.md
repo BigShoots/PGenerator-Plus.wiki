@@ -48,6 +48,8 @@ Every LUT built here or by LG Auto Cal is listed under **Solved LUTs**. Download
 
 The red **×** deletes a LUT.
 
+While madTPG is the patch generator, each LUT also has a **Send to madVR** button that loads it straight into madVR. See [madVR and madTPG](madVR-and-madTPG#sending-a-3d-lut-to-madvr).
+
 ## Viewing a LUT
 
 Click a solved LUT to show it in the **3D LUT cube** viewer. Hollow boxes are the input nodes, and filled dots show where the LUT sends them; the line between them shows how far a colour is moved. A LUT that changes nothing has every dot in the middle of its box. Drag to rotate, scroll to zoom, double-click to reset.

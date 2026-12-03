@@ -71,16 +71,28 @@ For madVR, Resolve, a LUT box, or any device that takes a `.cube`, `.3dl` or `.3
 
 Details: [3D LUT](3D-LUT).
 
+## Calibrate a madVR home theatre PC
+
+For a display driven by madVR, measured through madVR itself.
+
+1. On the PC, run madTPG and turn on **LAN Access** in the madVR tray menu.
+2. In **Calibration**, set **Patch Generator** to **madTPG (madVR)** and connect to the PC.
+3. In **3D LUT**, measure a profiling series and click **Build 3D LUT**.
+4. Click **Send to madVR** to load the LUT into madVR.
+5. Read a colour series with **Correction LUT** set to **madVR's active 3D LUT** to check it.
+
+Details: [madVR and madTPG](madVR-and-madTPG).
+
 ## Profile a computer monitor
 
 To make an ICC profile for Windows, Linux or macOS.
 
-1. Run the **Patch Companion** on the computer and approve it in PGenerator+.
+1. Install [ICC Tools](ICC-Tools) on the computer, run the **Patch Companion** and approve it in PGenerator+.
 2. Place the meter on the monitor, connected to the Pi.
 3. In **Display Profiler**, choose the profile category and settings, then click **Start Profiling**.
 4. Download the profile, or use **Install & Apply**.
 
-Details: [Display Profiler](Display-Profiler).
+Details: [Display Profiler](Display-Profiler), [ICC Tools](ICC-Tools).
 
 ## Check a computer's colour management
 
@@ -90,7 +102,7 @@ To see whether an installed ICC profile, or madVR, does what it should.
 2. Read a greyscale and a colour series.
 3. Change the Companion's **Profile correction** to compare raw output with the corrected output.
 
-Details: [Calibration settings](Calibration-Settings#patch-generators).
+Details: [Calibration settings](Calibration-Settings#patch-generators), [ICC Tools](ICC-Tools#check-that-a-profile-works), [madVR and madTPG](madVR-and-madTPG#measuring-through-madvr).
 
 ## Make a correction for your colorimeter
 

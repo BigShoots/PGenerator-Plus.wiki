@@ -29,7 +29,9 @@ Everything is controlled from a web page that the Pi serves. You open it in a br
 | Calibrate an LG TV automatically | [LG Auto Cal](LG-Auto-Cal) |
 | Calibrate several picture modes in one unattended run | [Automation](Automation) |
 | Build, view or export a 3D LUT | [3D LUT](3D-LUT) |
-| Make an ICC profile for a computer monitor | [Display Profiler](Display-Profiler) |
+| Make an ICC profile for a computer monitor | [Display Profiler](Display-Profiler), [ICC Tools](ICC-Tools) |
+| Install the Patch Companion or Profile Loader on a computer | [ICC Tools](ICC-Tools) |
+| Measure through madVR, or build and load a madVR 3D LUT | [madVR and madTPG](madVR-and-madTPG) |
 | Save, export or import measurements | [Sessions](Sessions) |
 | Update PGenerator+ or back up its settings | [System and updates](System-and-Updates) |
 | Fix a problem | [Troubleshooting](Troubleshooting) |

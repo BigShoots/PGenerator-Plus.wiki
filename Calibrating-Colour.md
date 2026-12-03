@@ -55,6 +55,8 @@ If the signal passes through something that can apply a 3D LUT (madVR, a Lumagen
 3. Download the LUT as `.cube`, `.3dl` or `.3dlut` and load it into the device.
 4. Check it: in Calibration, select the LUT under **Correction LUT** and read the colour series again. The patches are sent through the LUT, as the device will send them.
 
+For madVR, PGenerator+ can measure through madVR itself and load the LUT into it for you. See [madVR and madTPG](madVR-and-madTPG).
+
 See [3D LUT](3D-LUT).
 
 ## Calibrating colour by hand
@@ -79,7 +81,7 @@ Things to know:
 
 ## Calibrating a computer monitor
 
-A computer corrects colour with an ICC profile rather than display controls. The **Display Profiler** measures the monitor and builds one, including calibration curves for greyscale. See [Display Profiler](Display-Profiler).
+A computer corrects colour with an ICC profile rather than display controls. The **Display Profiler** measures the monitor and builds one, including calibration curves for greyscale. It needs [ICC Tools](ICC-Tools) on the computer. See [Display Profiler](Display-Profiler).
 
 ## Step 3: Verify
 

@@ -7,7 +7,7 @@ The **Display Profiler** makes an ICC profile for a computer monitor or a TV use
 ## What you need
 
 - A supported USB meter on the Pi, placed on the display being profiled.
-- For a computer display: the **PGenerator+ Patch Companion** running on that computer. Click **Download ICC Tools** to get it from the release page. It finds PGenerator+ on the network, and you approve it in the web interface the first time it connects.
+- For a computer display: the **PGenerator+ Patch Companion** running on that computer. It is part of [ICC Tools](ICC-Tools), a separate download for Windows, Linux and macOS: click **Download ICC Tools**, or get it from the [ICC Tools releases](https://github.com/BigShoots/Pgenerator_Plus_ICC_Tools/releases/latest). It finds PGenerator+ on the network, and you approve it in the web interface the first time it connects. See [ICC Tools](ICC-Tools#pairing-with-pgenerator).
 
 ## Step by step
 

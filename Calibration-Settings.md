@@ -26,8 +26,8 @@ Dark patches are noisy on most meters. With the Low Light Handler on, patches wh
 | Generator | Patches are shown by | Use it for |
 | --- | --- | --- |
 | **PGenerator+ output** | The Pi's HDMI output | TVs, projectors and anything connected to the Pi. |
-| **PGenerator+ Patch Companion** | An app on a computer, on that computer's screen | Measuring a computer display through its own operating system colour pipeline and ICC profile. |
-| **madTPG (madVR)** | madVR's test pattern generator on a Windows PC | Measuring through madVR's processing, for example to check a madVR 3D LUT. |
+| **PGenerator+ Patch Companion** | An app on a computer, on that computer's screen | Measuring a computer display through its own operating system colour pipeline and ICC profile. See [ICC Tools](ICC-Tools). |
+| **madTPG (madVR)** | madVR's test pattern generator on a Windows PC | Measuring through madVR's processing, for example to check a madVR 3D LUT. See [madVR and madTPG](madVR-and-madTPG). |
 
 **Patch Companion settings**
 
@@ -37,7 +37,7 @@ Dark patches are noisy on most meters. With the Low Light Handler on, patches wh
 
 **madTPG settings**
 
-Enter the **madVR PC address** and click **Connect**. On the madVR PC, run madTPG and turn on **LAN Access** in the madVR tray menu. **Fullscreen** and **Window** switch madTPG's window from here. madVR maps the levels and, for HDR10 patches, switches madTPG to HDR.
+Enter the **madVR PC address** and click **Connect**. On the madVR PC, run madTPG and turn on **LAN Access** in the madVR tray menu. **Fullscreen** and **Window** switch madTPG's window from here. madVR maps the levels and, for HDR10 patches, switches madTPG to HDR. With madTPG selected, **Correction LUT** also offers **madVR's active 3D LUT**. The full guide is in [madVR and madTPG](madVR-and-madTPG).
 
 ## Patterns and measurement
 

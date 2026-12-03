@@ -27,6 +27,8 @@
 **Profiles and LUTs**
 - [3D LUT](3D-LUT)
 - [Display Profiler](Display-Profiler)
+- [ICC Tools](ICC-Tools)
+- [madVR and madTPG](madVR-and-madTPG)
 
 **Maintenance**
 - [System and updates](System-and-Updates)
