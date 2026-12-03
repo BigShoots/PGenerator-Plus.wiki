@@ -41,15 +41,15 @@ For displays without automatic calibration: adjust the display's own controls wh
 3. Do the same on a colour series with the display's colour management controls.
 4. Read the full series again to check the result.
 
-Details: [Measuring with a meter](Measuring-with-a-Meter#reading-a-series).
+Details: [Measuring with a meter](Measuring-with-a-Meter#reading-a-series), [Calibrating colour](Calibrating-Colour#calibrating-colour-by-hand).
 
 ## Calibrate an LG TV automatically
 
 1. [Pair the TV](LG-TV-Control#pairing) and place the meter.
 2. Set the signal to calibrate in [Output settings](Output-Settings).
-3. In **Calibration**, click **Full Auto Cal**, choose the picture mode and options, and follow the wizard.
+3. In **Calibration**, click **Full Auto Cal**, choose the picture mode and options, and follow the wizard. It calibrates greyscale, then colour.
 
-Details: [LG Auto Cal](LG-Auto-Cal).
+Details: [LG Auto Cal](LG-Auto-Cal), [Recommended settings](Recommended-Settings), [Calibrating colour](Calibrating-Colour).
 
 ## Calibrate several picture modes or signals in one run
 

@@ -21,6 +21,8 @@ Everything is controlled from a web page that the Pi serves. You open it in a br
 | Use PGenerator+ with Calman, ColourSpace, HCFR or DisplayCAL | [Calibration software](Calibration-Software) |
 | Check a TV's basic picture controls by eye | [Diagnostic patterns](Diagnostic-Patterns) |
 | Measure my display with a USB meter | [Measuring with a meter](Measuring-with-a-Meter) |
+| Calibrate colour: 3D LUT, CMS controls or ICC profile | [Calibrating colour](Calibrating-Colour) |
+| Know which settings to use for SDR, HDR10 and Dolby Vision | [Recommended settings](Recommended-Settings) |
 | Understand a setting in the Calibration workspace | [Calibration settings](Calibration-Settings) |
 | Pick or create the right correction for my meter | [Meter profiles](Meter-Profiles) |
 | Pair and control an LG TV | [LG TV control](LG-TV-Control) |

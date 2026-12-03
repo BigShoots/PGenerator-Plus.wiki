@@ -13,6 +13,8 @@
 
 **Measuring**
 - [Measuring with a meter](Measuring-with-a-Meter)
+- [Calibrating colour](Calibrating-Colour)
+- [Recommended settings](Recommended-Settings)
 - [Calibration settings](Calibration-Settings)
 - [Meter profiles](Meter-Profiles)
 - [Sessions](Sessions)

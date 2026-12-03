@@ -19,7 +19,7 @@ Plug the meter into any USB port on the Pi. No drivers are needed. The meter's n
 3. Choose the **Patch Size**. OLED and many LCD TVs dim large bright areas, so a 10% window is a common choice.
 4. Set the **Targets**: colour space, gamma and white point.
 
-Every setting is explained in [Calibration settings](Calibration-Settings).
+Every setting is explained in [Calibration settings](Calibration-Settings), and [Recommended settings](Recommended-Settings) lists good starting values for SDR, HDR10 and Dolby Vision. To act on what you measure, see [Calibrating colour](Calibrating-Colour).
 
 ## Reading a series
 

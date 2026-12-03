@@ -1,8 +1,10 @@
 # Output settings
 
-The **Output** workspace sets what the Pi sends over HDMI. Changes apply as soon as you pick a value; the display may blank for a moment while the signal changes.
+The **Output** workspace sets what the Pi sends over HDMI. After you change a setting, a **Settings changed** bar appears: click **Apply & Restart** to send the new signal. The display goes black for a moment while it changes.
 
 ![Output settings](images/workspace-output.png)
+
+Not sure what to choose? See [Recommended settings](Recommended-Settings).
 
 If you use calibration software that controls the signal itself (for example Calman's generator settings), it can change these settings during a session. See [Calibration software](Calibration-Software).
 
