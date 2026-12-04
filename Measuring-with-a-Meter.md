@@ -27,7 +27,9 @@ Every setting is explained in [Calibration settings](Calibration-Settings), and 
 2. Click **Read Series**. Each patch is shown and read in turn, and its thumbnail gets a coloured border as it is measured.
 3. To read again, click a thumbnail to select that patch, then use **Read Once**, or **Continuous** to keep reading it while you adjust the display. **Read Selection** reads only the patches you have selected.
 
-**Stop** ends a run. **Clear Chart Data** removes the readings of the current series. Each series keeps its own readings in your browser, so you can switch between series and come back.
+**Stop** ends a run. **Clear Chart Data** removes the readings of the current series. Each series keeps its own readings, so you can switch between series and come back. Your browser asks for confirmation before it closes or reloads the page during a run.
+
+In versions after 2.16.4, opening the Calibration workspace asks whether to continue the last session or start a new one, and the readings are saved on the Pi as a named session. See [Sessions](Sessions).
 
 ### Greyscale series
 
@@ -108,7 +110,7 @@ The ring grades the luminance error by how visible it is, the same way the ΔE c
 
 - **Export CSV** saves the readings of the current series.
 - **Generate Report** makes an HTML or PDF report of the series you choose.
-- The [Session](Sessions) workspace exports everything as an HCFR file, and imports HCFR sessions.
+- The [Session](Sessions) workspace keeps named sessions you can reopen later, exports everything as an HCFR file, and imports HCFR sessions.
 
 ## Checking a correction
 

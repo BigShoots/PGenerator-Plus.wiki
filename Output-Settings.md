@@ -10,6 +10,8 @@ If you use calibration software that controls the signal itself (for example Cal
 
 ## Display Settings
 
+The card opens with a drawing of the Pi's HDMI ports in the order they sit on the board. The port with a display on it is filled green, with the active mode beside it. PGenerator+ drives **HDMI 0**. If the display is on the other port, that port is filled orange and the text tells you to move the cable to HDMI 0 for full output control.
+
 | Setting | Choices | Notes |
 | --- | --- | --- |
 | **Resolution** | The modes your display reports | Read from the display's EDID. |

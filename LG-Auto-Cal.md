@@ -32,37 +32,40 @@ Vivid, Standard, Eco, Sports and Personalised cannot hold a calibration, so the 
 Full Auto Cal calibrates greyscale and then colour in one pass. What the colour stage does depends on the signal: a 3D LUT in SDR, a matrix 3D LUT and tone map in HDR10, and a Dolby Vision configuration in Dolby Vision. See [Calibrating colour](Calibrating-Colour#calibrating-colour-on-an-lg-tv).
 
 1. Open the **Calibration** workspace. With the TV connected, an **Auto Cal** series group appears next to Greyscale and Color.
-2. Click **Full Auto Cal**. The wizard opens.
+2. Click **Full Auto Cal**.
+3. **Display type:** choose the panel technology and the meter profile. This comes first because both change what the meter reads, including the pre-cal readings. The patch size and pattern insertion are then set for you: a 10% window with pattern insertion for OLED, a 10% APL pattern without insertion for LCD.
+4. **Picture mode:** choose the mode to calibrate. On 2022 and newer TVs, PGenerator+ switches the TV to it and checks that it took. Older TVs (for example the 2021 C1) cannot be switched or report their picture mode over the network: set the same mode with the remote and tick **The TV is set to this picture mode**.
 
    ![The Full Auto Cal wizard](images/autocal-wizard.png)
 
-3. **Picture mode:** choose the mode to calibrate. On 2022 and newer TVs, PGenerator+ switches the TV to it and checks that it took. Older TVs (for example the 2021 C1) cannot be switched or report their picture mode over the network: set the same mode with the remote and tick **The TV is set to this picture mode**.
-4. **Options:**
+5. **Options:**
    - **Dark Detail** measures extra patches in the dark end instead of interpolating them. Adds about 20 minutes.
    - **Tone Mapping Shadow Fix** (HDR10 only) removes lifted shadows that some panels show after an HDR calibration. Adds about 20 minutes.
    - **3D LUT profiling** (SDR) sets how many colour patches are measured: Matrix (5), Skeleton (45), Hybrid 3³ (63, recommended), Hybrid 5³ (161), Hybrid 9³ (765) or a lattice series. More patches take longer and give the 3D LUT more to work with. Every choice produces a 17³ or 33³ 3D LUT, depending on what the TV model uses. HDR10 always uses the 5-patch matrix.
-5. **Pre-cal report:** PGenerator+ measures the display as it is now, for the before side of the report. You can skip this.
-6. **What will this display be used for?** This sets the HDMI format the calibration is built on: **PC Monitor** (RGB Full, 10-bit), **TV / Movies** (YCbCr 4:4:4 Limited, 10-bit), **Game Console** (RGB Full, 10-bit), or **Keep current output settings**. Dolby Vision skips this step, because its format is fixed.
-7. **Display type:** choose the panel technology and the meter profile. The patch size and pattern insertion are then set for you: a 10% window with pattern insertion for OLED, a 10% APL pattern without insertion for LCD.
+6. **Pre-cal report:** PGenerator+ measures the display as it is now, for the before side of the report. You can skip this.
+7. **What will this display be used for?** This sets the HDMI format the calibration is built on: **PC Monitor** (RGB Full, 10-bit), **TV / Movies** (YCbCr 4:4:4 Limited, 10-bit), **Game Console** (RGB Full, 10-bit), or **Keep current output settings**. Dolby Vision skips this step, because its format is fixed.
 8. **Gamma target** (SDR): **BT.1886** for movies and TV in a dim room, **Gamma 2.2** for PC monitors, consoles and brighter rooms, or **sRGB** for desktop work. HDR10 and Dolby Vision have a fixed target.
 9. **Reset:** click **Reset**. The picture mode's existing calibration is cleared. PGenerator+ first checks that the TV really is in the chosen picture mode and stops, without writing anything, if it is not.
 10. **Set the TV:** with the wizard still open, adjust the picture settings the calibration should be built on. See [Recommended settings](Recommended-Settings#lg-tv-picture-settings). In SDR the wizard shows the live luminance of 100% white: set OLED Pixel Brightness (or Backlight) until it reads your target peak. After calibration 100% white usually lands about 15% lower, so set it a little above your goal.
 11. **Start:** set the **Target ΔE** and click **Start**. The calibration runs on its own:
     - **Greyscale:** white balance and gamma on 26 points in SDR or 20 in HDR, first the upper range, then the shadows from low to high. The closest result is kept where the target cannot be reached.
     - **Colour:** the profiling patches are measured, then the 3D LUT (or Dolby Vision configuration) is uploaded and verified by the TV.
-    - **Tone map** (HDR10) and the optional passes you chose.
+    - **Tone map** (HDR10) and the optional passes you chose. While the Tone Mapping Shadow Fix runs, the charts do not move. A panel under the progress bar shows the step it is on and how each shadow grey measures against its target.
 12. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after.
-13. **Apply to all inputs:** the calibration belongs to the picture mode on the HDMI input in use. To use it on every input, open the TV's advanced picture settings for the mode and choose **Apply to all inputs**, or use [Display Control](LG-TV-Control#display-control).
+13. **Apply to all inputs:** the calibration belongs to the picture mode on the HDMI input in use. To use it on every input, click **Apply to All Inputs** on the finish screen. The TV copies the picture mode's settings to the same mode on every other input, replacing what they held, and its answer appears next to the button. This works on 2021 and newer TVs. On other sets, open the TV's advanced picture settings for the mode and choose **Apply to all inputs**.
 
-**Stop** ends the run at any time. A run survives reloading the web page, so you can close the browser and check back later.
+> In 2.16.4 and earlier, the display type step comes after the pre-cal report and the display-use step.
+
+**Stop** ends the run at any time. A run survives reloading the web page, so you can close the browser and check back later. Your browser asks for confirmation before it closes or reloads the page during a run.
+
 ## Running one stage
 
 The other buttons in the Auto Cal group run a single stage:
 
-- **Greyscale:** white balance and gamma only. It runs the same wizard steps as Full Auto Cal, without the colour stage.
+- **Greyscale:** white balance and gamma only. The wizard asks for the display type, the display use and the gamma target, then the reset, as in Full Auto Cal. There is no pre-cal report and no colour stage.
 - **3D LUT:** colour only; greyscale should already be calibrated. You choose the profiling method, as in Full Auto Cal, or **Imported .cube** to upload a 3D LUT you already have without measuring. **Export cube size** sets the size of the copy kept for download (17³ or 33³); the TV always gets the size it uses.
 - **DV Config** (Dolby Vision, in place of 3D LUT): measures black, white, red, green and blue, and writes the TV's Dolby Vision configuration.
-- **Tone Map** (HDR): measures 100% white with a short flash, so the panel does not heat up, and writes the HDR tone map.
+- **Tone Map** (HDR): measures 100% white with a short flash, so the panel does not heat up, and writes the HDR tone map. **Shadow Fix** on the same tab runs the Tone Mapping Shadow Fix on its own, for a picture mode that is already calibrated: it reloads that calibration, measures the 5 to 65% greys, trims the tone curve and saves it. Allow 20 to 30 minutes.
 
 To calibrate several picture modes or signal formats in one unattended run, use [Automation](Automation).
 

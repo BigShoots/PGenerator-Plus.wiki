@@ -30,8 +30,8 @@ When a new version is available, an **Update Available** button appears here too
 | **Automation** | Calibrate several picture modes and signal formats in one unattended run. Appears once an LG TV is connected. See [Automation](Automation). |
 | **Connectivity** | Wi-Fi, the Pi's own access point, Bluetooth and the Resolve protocol. See [Connecting](Connecting). |
 | **UI Settings** | Layout, light or dark theme, chart focus and zoom. |
-| **Session** | Start a new measurement session, or export and import one as an HCFR file. See [Sessions](Sessions). |
-| **System** | Device information, graphics memory, software updates, logs and backups. See [System and updates](System-and-Updates). |
+| **Session** | Start, reopen, rename and delete named measurement sessions, and export or import one as an HCFR file. See [Sessions](Sessions). |
+| **System** | Device information, graphics memory, the fan, software updates, backups and logs. See [System and updates](System-and-Updates). |
 
 ## The live information panel
 
@@ -56,7 +56,7 @@ In the tablet layout, cards can be collapsed with the arrow at their top right, 
 
 - **Interface Layout:** Tablet or Desktop.
 - **Theme:** Dark or Light.
-- **Chart Focus:** highlights the selected patch on the greyscale charts. Its values stay in full colour with a dot on each line, and the other values dim slightly.
+- **Chart Focus:** highlights the selected patch on the greyscale charts. Its values stay in full colour with a dot on each line, and the other values dim slightly. It follows a patch you select by hand (a thumbnail or a click on a chart) and is off while a series or an Auto Cal is running.
 - **Desktop Zoom:** scales the whole desktop layout, like browser zoom. It does not affect the tablet layout.
 
 These settings are stored in your browser, so each computer or phone keeps its own.

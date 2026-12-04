@@ -130,6 +130,7 @@ curl -X POST http://pgenerator.local/api/config \
 | POST | `/api/system-backup/export` | Download a settings backup. |
 | POST | `/api/system-backup/import` | Restore a settings backup. |
 | POST | `/api/submit_logs` | Download a diagnostic log bundle. |
+| GET, POST | `/api/boot/fan` | Read the fan setting, CPU temperature and fan state, or set it: `{"setting":"off"}` or a start temperature such as `{"setting":"60"}` (40 to 80 in steps of 5). The reply says whether a reboot is needed. |
 
 ## All routes
 
@@ -171,6 +172,7 @@ Every route the web server handles, grouped by area. A method is shown where the
 
 ### `/api/boot`
 
+- `/api/boot/fan`
 - `/api/boot/memory`
 
 ### `/api/capabilities`
@@ -203,6 +205,7 @@ Every route the web server handles, grouped by area. A method is shown where the
 ### `/api/diagnostic`
 
 - POST `/api/diagnostic/delete`
+- POST `/api/diagnostic/download-all`
 - `/api/diagnostic/images`
 - POST `/api/diagnostic/upload`
 - `/api/diagnostic/videos`
@@ -355,6 +358,15 @@ Every route the web server handles, grouped by area. A method is shown where the
 
 - `/api/restart`
 - GET `/api/restart/status`
+
+### `/api/sessions`
+
+- GET `/api/sessions`
+- POST `/api/sessions/current`
+- GET `/api/sessions/data`
+- POST `/api/sessions/delete`
+- POST `/api/sessions/rename`
+- POST `/api/sessions/save`
 
 ### `/api/stats`
 
