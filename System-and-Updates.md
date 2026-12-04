@@ -45,7 +45,7 @@ Some changes need a new image, for example moving a Pi 4 from the older BiasiLin
 
 ## Backup & Logs
 
-These buttons are on the **Backup & Logs** card at the bottom of the workspace. In 2.16.4 and earlier they are on the Software Update card.
+These buttons are on the **Backup & Logs** card at the bottom of the workspace.
 
 - **Export System Settings** downloads a backup: PGenerator+ settings, custom series, custom meter and ICC profiles, saved sessions, calibration history, LUTs, Dolby Vision configurations, reports, and your own diagnostic images and videos. Built-in media, caches, logs, hardware identity and Patch Companion pairings are left out.
 - **Import System Settings** restores such a backup.

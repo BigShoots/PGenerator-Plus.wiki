@@ -2,8 +2,6 @@
 
 A session is every measurement series you collect in one sitting. Sessions are saved on the Pi under a name, so they are still there after you close the browser or restart the Pi.
 
-> Named sessions and the Session History are in versions after 2.16.4. In 2.16.4 and earlier, measurements are kept only in your browser, and **New Session** clears them.
-
 ![Session workspace](images/workspace-session.png)
 
 ## Starting and continuing

@@ -29,7 +29,7 @@ Every setting is explained in [Calibration settings](Calibration-Settings), and 
 
 **Stop** ends a run. **Clear Chart Data** removes the readings of the current series. Each series keeps its own readings, so you can switch between series and come back. Your browser asks for confirmation before it closes or reloads the page during a run.
 
-In versions after 2.16.4, opening the Calibration workspace asks whether to continue the last session or start a new one, and the readings are saved on the Pi as a named session. See [Sessions](Sessions).
+Opening the Calibration workspace asks whether to continue the last session or start a new one, and the readings are saved on the Pi as a named session. See [Sessions](Sessions).
 
 ### Greyscale series
 

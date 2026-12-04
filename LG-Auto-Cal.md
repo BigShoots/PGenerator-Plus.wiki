@@ -54,8 +54,6 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
 12. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after.
 13. **Apply to all inputs:** the calibration belongs to the picture mode on the HDMI input in use. To use it on every input, click **Apply to All Inputs** on the finish screen. The TV copies the picture mode's settings to the same mode on every other input, replacing what they held, and its answer appears next to the button. This works on 2021 and newer TVs. On other sets, open the TV's advanced picture settings for the mode and choose **Apply to all inputs**.
 
-> In 2.16.4 and earlier, the display type step comes after the pre-cal report and the display-use step.
-
 **Stop** ends the run at any time. A run survives reloading the web page, so you can close the browser and check back later. Your browser asks for confirmation before it closes or reloads the page during a run.
 
 ## Running one stage
