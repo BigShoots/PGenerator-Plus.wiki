@@ -16,6 +16,8 @@ For an LG TV, [LG Auto Cal](LG-Auto-Cal) measures, builds and uploads the 3D LUT
 3. Measure the series. The patches are shown on the Pi's output and read with your meter.
 4. Click **Build 3D LUT**. When it is solved, download it or view it in 3D.
 
+**Include greyscale / white in 3D LUT** is ticked by default, so the LUT also brings white and the greys to the [white point](Calibration-Settings#white-point) set in Calibration. Untick it only if a separate 1D greyscale correction is already applied.
+
 ### Profiling methods
 
 | Method | Patches | What it measures |

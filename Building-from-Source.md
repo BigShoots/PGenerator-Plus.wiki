@@ -12,7 +12,7 @@ Most people never need this: the [release image](Installation) and [over-the-air
 | `src/ofxRPI4Window-pi5/` | The DRM/KMS window addon for the Bookworm image (vc4 on kernel 6.12). |
 | `src/lut_solver/` | The 3D LUT solver. |
 | `src/PGeneratorDisplayMirror.c` | A standalone display mirror utility. |
-| `docs/` | Design notes, such as the [calibration maths architecture](https://github.com/BigShoots/PGenerator-Plus/blob/main/docs/calibration-math-architecture.md). |
+| `src/drm_override-pi5/` | The DRM helper library for the Bookworm image. |
 
 Release images are built by laying this runtime over the previous release image, together with per-target hardware overlays (renderer binaries, the patched vc4 kernel module, DRM helpers and CEC tools). Those overlays and the release build scripts are maintained separately and are not part of a public checkout.
 

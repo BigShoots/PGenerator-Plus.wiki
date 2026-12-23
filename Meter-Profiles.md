@@ -26,6 +26,8 @@ Under **Import CCSS, CCMX, EDR, TI3, or spectral CSV**, choose a file, give it a
 
 Choose any bundled or custom profile under **Profile Viewer**. A CCSS shows its spectral curves, with the peak wavelength of each colour; a CCMX shows its matrix. **Lock X axis** keeps every CCSS on the same 380 to 780 nm scale so profiles are easy to compare.
 
+To see two CCSS profiles on one chart, open the first and click **Compare**, then choose the second under **Compare with**.
+
 **Export** saves the selected profile as CCSS, CCMX, CSV or EDR. **Delete Profile** removes one of your own profiles. Bundled profiles cannot be deleted.
 
 ## Creating a profile
@@ -44,7 +46,7 @@ Use this when you have a spectrophotometer and want a correction that any compat
 4. **Profile Name:** for example the display model.
 5. Click **Start Creation** and follow the prompts: calibrate the spectrophotometer, aim it at the display, and let it measure the patch set.
 
-The new profile appears under Custom profiles.
+The new profile appears under Custom profiles. You can also use it to work out an [alternative white point](Calibration-Settings#alternative-white-point) for the display.
 
 ### Creating a CCMX
 

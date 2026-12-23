@@ -4,7 +4,7 @@
 
 ## Device Info
 
-CPU and memory use, the hostname, the current HDMI resolution, uptime, temperature, memory, and the IP address of each network connection.
+CPU and memory use, the hostname, the current HDMI resolution, uptime, temperature, memory, and the current IP address of each network connection. Ethernet is always listed: **Not connected** means there is no cable, and **No IP address** means the network has not given the Pi one.
 
 ## GPU Memory
 
@@ -26,7 +26,7 @@ PGenerator+ updates itself from the [GitHub releases](https://github.com/BigShoo
 1. Click **Check for Updates**. If a newer version exists, its version and date appear, and the **Update Available** button shows in the top bar. Hover or click the **?** beside the latest version to read the release notes.
 2. Click **Install Update**. The Pi downloads the update, installs it and restarts PGenerator+. Leave the page open; it reconnects by itself.
 
-Updates are cumulative, so you can skip versions. Your settings, measurements and calibration files are kept.
+Updates are cumulative, so you can skip versions. Your settings, hotspot name and password, measurements and calibration files are kept.
 
 You can also update from SSH:
 
@@ -51,4 +51,4 @@ These buttons are on the **Backup & Logs** card at the bottom of the workspace.
 - **Import System Settings** restores such a backup.
 - **Backup to USB** writes the same backup to a blank USB drive, or refreshes one it wrote before. A drive with other files on it is left alone. Leave the drive plugged in when you re-flash: a freshly flashed Pi restores the backup automatically on its first boot.
 
-- **Submit Logs** downloads a diagnostic log bundle. Attach it when you [report a problem](https://github.com/BigShoots/PGenerator-Plus/issues).
+- **Submit Logs** downloads a diagnostic log bundle with the output and meter settings, the HDMI state, the LG TV and calibration logs, and the records of the last three Automation runs. A later calibration replaces some of these logs, so download it before you start another run. Attach it when you [report a problem](https://github.com/BigShoots/PGenerator-Plus/issues).

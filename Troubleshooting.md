@@ -33,7 +33,10 @@ Some TVs keep the last mode on an input. Check what the Pi actually sends in the
 Unplug it, wait a few seconds and plug it in again, directly into the Pi rather than through a hub. The status bar at the top shows the meter once it is found.
 
 **Readings are unstable on an OLED.**
-Turn on **Pattern Insertion**, increase **Pattern Delay**, and use a 10% window. See [Calibration settings](Calibration-Settings#patterns-and-measurement).
+Turn on **Pattern Insertion**, turn off **Stabilization Pattern** (it is for LCDs), increase **Pattern Delay**, and use a 10% window. See [Calibration settings](Calibration-Settings#patterns-and-measurement).
+
+**White measures right but looks wrong next to another display.**
+The two displays make white from different light. Try an [alternative white point](Calibration-Settings#alternative-white-point).
 
 ## LG TV
 
@@ -56,6 +59,18 @@ That picture mode cannot hold a calibration (for example Vivid or Standard). Cho
 
 **"LG picture-mode reset failed".**
 Check that the TV is on and connected, then click **Retry**. **Continue anyway** skips the reset, so the calibration starts from whatever is in the picture mode; use it only if you know the mode is already clean.
+
+**SDR colours measure too dark after an older calibration.**
+Versions before 2.17.3 could build SDR 3D LUTs for LG WRGB OLEDs that were too dim. Run the 3D LUT calibration again. The greyscale calibration can stay.
+
+**Dolby Vision is about twice as bright as it should be in Cinema Home or Game.**
+Versions before 2.17.1 sent a Dolby Vision configuration that these two modes ignored. Run **DV Config** again for the mode.
+
+**An Automation job is refused because its format "does not fit" over HDMI.**
+The job needs more bandwidth than the output resolution allows. Set **Resolution** to 1920x1080 at 60 Hz, or use YCbCr 4:2:2 or 8-bit for the job.
+
+**A picture mode still looks calibrated after a reset on the TV.**
+The TV's own picture reset keeps the stored LUTs. In SDR, use **Remove Calibration** in [Display Control](LG-TV-Control#display-control).
 
 ## Updates
 

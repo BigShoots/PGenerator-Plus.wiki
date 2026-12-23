@@ -40,7 +40,7 @@ The tab on the right edge opens the **Live Information** panel. It stays open wh
 - the output currently selected (resolution, signal mode, bit depth, format, colorimetry, range) and its HDR metadata;
 - the raw AVI and DRM (HDR) **HDMI infoframes** the Pi is sending;
 - **HDMI-CEC** controls for the TV (power on, standby, volume, mute) and a scan of the devices on the HDMI bus;
-- device information such as CPU and memory use, temperature and IP addresses.
+- device information such as CPU and memory use, temperature and the current address of each network connection.
 
 ![The live information panel](images/side-drawer.png)
 

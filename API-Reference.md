@@ -119,6 +119,7 @@ curl -X POST http://pgenerator.local/api/config \
 | POST | `/api/lg/picture-settings` | Read picture settings, including the active picture mode. |
 | POST | `/api/lg/picture-settings/set` | Change picture settings or the picture mode. |
 | GET | `/api/lg/calibration-history` | Calibrations uploaded to the TV. |
+| POST | `/api/lg/factory-calibration-reset` | Delete the LUTs stored in an SDR picture mode: `{"picture_mode":"filmMaker","signal_mode":"sdr"}`. |
 
 ## Updates and backups
 
@@ -160,6 +161,10 @@ Every route the web server handles, grouped by area. A method is shown where the
 - POST `/api/automation/runs/delete`
 - `/api/automation/runs/start`
 - `/api/automation/start`
+
+### `/api/awp`
+
+- POST `/api/awp/compute`
 
 ### `/api/bluetooth`
 
@@ -277,6 +282,7 @@ Every route the web server handles, grouped by area. A method is shown where the
 - `/api/lg/dv-profile/status`
 - `/api/lg/dv-profile/stop`
 - `/api/lg/dv-profile/upload`
+- POST `/api/lg/factory-calibration-reset`
 - `/api/lg/forget`
 - `/api/lg/hdr-calman-reset`
 - `/api/lg/hdr-tone-map/upload`
@@ -299,6 +305,7 @@ Every route the web server handles, grouped by area. A method is shown where the
 
 - POST `/api/meter/clear`
 - `/api/meter/custom-series`
+- POST `/api/meter/dv-patch-range/detect`
 - POST `/api/meter/full-autocal/report-state`
 - POST `/api/meter/lg-3d-autocal/kill`
 - POST `/api/meter/lg-3d-autocal/retry-upload`

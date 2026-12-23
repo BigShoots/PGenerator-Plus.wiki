@@ -16,6 +16,8 @@ Each tile shows a small preview of its pattern. Click a pattern to put it on the
 
 Patterns marked **AVS video** are short videos from the AVS HD 709 test disc and play in SDR.
 
+In SDR, the clipping images follow the output range: black sits at code 16 and white at 235 on a limited-range signal, and at 0 and 255 on RGB Full.
+
 ## Clipping patterns in HDR10
 
 The two clipping images change when the signal mode is HDR10:

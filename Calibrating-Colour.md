@@ -20,7 +20,7 @@ Before changing anything, read two colour series in the **Calibration** workspac
 - **Classic + Primaries (30):** the ColorChecker colours plus the six fully saturated colours. This shows overall accuracy with real-world colours such as skin tones.
 - **Sat Sweep (24):** each primary and secondary at increasing saturation. This shows whether errors grow towards the edge of the gamut.
 
-Set the **Target Colorspace** to what the content uses: BT.709 for SDR, and DCI-P3 / D65 for most HDR10 and Dolby Vision content (which is sent in a BT.2020 container). See [Recommended settings](Recommended-Settings).
+Set the **Target Colorspace** to what the content uses: BT.709 for SDR, and P3-D65 for most HDR10 and Dolby Vision content (which is sent in a BT.2020 container). See [Recommended settings](Recommended-Settings).
 
 ![Colour charts](images/charts-color.png)
 
@@ -39,10 +39,10 @@ LG Auto Cal does this for you after greyscale, in a way that depends on the sign
 | Signal | What Auto Cal does for colour |
 | --- | --- |
 | **SDR** | Measures a profiling series (63 patches with the recommended Hybrid 3³), solves a 3D LUT for BT.709 and uploads it to the picture mode. |
-| **HDR10** | Measures white, red, green, blue and black, and uploads a matrix 3D LUT that maps the panel to the P3 target, then the tone map. |
+| **HDR10** | Measures white, red, green, blue and black, and uploads a matrix 3D LUT that maps the panel to the P3 target, then the tone map. On tandem OLEDs it then measures 12 colours through the LUT and corrects it. |
 | **Dolby Vision** | Measures black, white, red, green and blue, and uploads a Dolby Vision configuration with the panel's real primaries. The TV's Dolby Vision engine does the rest. |
 
-**Full Auto Cal** runs greyscale and colour in one pass. To redo only the colour stage, use **3D LUT** (or **DV Config**) in the Auto Cal group. In SDR you can choose a larger profiling series for more accuracy at the cost of time: Hybrid 5³ (161 patches) or Hybrid 9³ (765 patches).
+**Full Auto Cal** runs greyscale and colour in one pass. To redo only the colour stage, use **3D LUT** (or **DV Config**) in the Auto Cal group. In SDR you can choose a larger profiling series for more accuracy at the cost of time: Hybrid 5³ (161 patches) or Hybrid 9³ (765 patches). To improve a 3D LUT you already have, [fine tune it](LG-TV-Control#fine-tuning-a-3d-lut), which takes 5 to 15 minutes.
 
 See [LG Auto Cal](LG-Auto-Cal).
 

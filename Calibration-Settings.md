@@ -49,17 +49,18 @@ Enter the **madVR PC address** and click **Connect**. On the madVR PC, run madTP
 | **Observer** | The CIE observer used for new readings and for the chromaticity chart. CIE 1931 2° is the standard for display calibration and works with every meter. The 10°, CIE 170-2 and MacLeod-Boynton observers need a spectrophotometer. Readings already taken are not converted. |
 | **Refresh Rate** | The display refresh rate the meter synchronises to: **Auto** (the meter detects it), **Match Display Setting**, or a fixed rate from 23.976 to 120 Hz. |
 | **Series Complete Beep** | Beeps when a series you started with Read Series or Read Selection finishes. |
+| **Keep Chart Data When Reading Series** | Read Series normally clears the chart first. With this on, the existing readings stay and each one is replaced as its patch is read again, so you can compare old and new while the series runs. Auto Cal, Build 3D LUT and Display Profiler series always start from a clear chart. |
 
 ### Pattern Insertion
 
-Shows a neutral patch between measurement patches to keep the display's response stable, which matters most on OLED panels. The gear button sets two independent rules:
+Shows a neutral patch between measurement patches to keep the display's response stable, which matters most on OLED panels. The gear button sets two independent rules, and choosing an OLED display type fills them in for the signal in use:
 
-- **Time:** every so many seconds (45 by default) show the neutral patch for a duration (5 seconds) at a level (25%).
-- **Patches:** after every so many patches (1 by default) show it for a duration (1 second) at a level (10%).
+- **Time:** every so many seconds, show the neutral patch for a duration at a level. On OLED this is 5 seconds at 25%, every 45 seconds in SDR and every 5 seconds in HDR10, HLG and Dolby Vision.
+- **Patches:** after every so many patches, show it for a duration at a level. This rule is off in SDR. In the other signal modes it shows 10% for 1 second after every patch.
 
 ### Stabilization Pattern
 
-Keeps a neutral pattern on the display whenever no measurement patch is showing, so the panel is in the same state at the start of every read. The gear button sets its **Stimulus** level (25% by default) and **Patch Size** (full field by default).
+For LCD displays. Keeps a grey patch on the screen between readings so the backlight stays warm and steady. Leave it off on an OLED and use Pattern Insertion there. The gear button sets its **Stimulus** level (25% by default) and **Patch Size** (full field by default).
 
 **Only display measurement patch when being read** keeps the stabilization pattern on the display even when you select a patch thumbnail; the patch itself appears only while it is being read.
 
@@ -69,11 +70,38 @@ Targets decide what the readings are compared with. They do not change the signa
 
 | Setting | What it does |
 | --- | --- |
-| **Target Colorspace** | **Auto (match signal)**, BT.709, BT.2020, DCI-P3 / D65 or DCI-P3 / DCI. |
+| **Target Colorspace** | **Auto (match signal)**, BT.709, BT.2020, P3-D65 or DCI-P3 (theatrical). |
 | **Target Gamma** | The reference curve for greyscale: BT.1886 (2.4), Gamma 2.2, Gamma 2.4, sRGB or ST 2084 (PQ). |
-| **White Point: Custom D65** | Replaces the D65 white target with your own **Target White x / y**, typed in or taken from a measurement. |
+| **White Point** | The white the calibration aims for. See [White point](#white-point). |
 | **Target White** | The peak luminance that anchors the top of the target curve. **Use measured** follows the white reading of each series; **Measure** reads white once and keeps that value. |
 | **Target Black** | The black level that anchors the bottom of the target curve, set the same way. |
+
+### White point
+
+| Choice | White |
+| --- | --- |
+| **D65** | The standard for video. |
+| **D93 (9300 K)** | The Japanese broadcast white. |
+| **D60 (ACES)** | The ACES white. |
+| **D50** | The print proofing white. |
+| **Alternative (AWP)** | Calculated for your display from its spectral profile. |
+| **Measured** | Read from the display: **Measure white** shows a white patch and reads it with the meter. |
+| **Custom x / y** | Your own values. |
+
+The gear button next to the list opens the options for the last three. The white you choose is used by LG Auto Cal, [Automation](Automation), the [3D LUT](3D-LUT) builder and the [Display Profiler](Display-Profiler), and the charts and the idle screen show it. The DCI-P3 (theatrical) target keeps its own white.
+
+#### Alternative white point
+
+Two displays can measure exactly the same white and still look different side by side. The CIE 1931 observer, which every meter reports by default, misjudges the narrow-band light that OLED and wide-gamut panels make. An alternative white point is the x and y your display has to measure for its white to look right to a newer observer.
+
+![Alternative white point options](images/white-point.png)
+
+1. Set **White Point** to **Alternative (AWP)** and click the gear button.
+2. **Display:** pick the spectral profile for your model. It starts on the meter profile you are using. The result depends on the spectrum, so a profile of a different panel type gives the wrong white. If your model is not listed, click **+** to measure your own panel with a spectrophotometer.
+3. **Observer:** CIE 170-2 2° suits most setups. The 10° observers are for large fields of view. Judd-Vos 2° with a reference display gives the classic OLED offset.
+4. **Match to:** **D65 daylight** matches the display to daylight itself, which moves the white of every display. **Reference CRT**, or any display in the list, gives the white that looks the same as that display set to D65. Use this to match two screens in the same room.
+
+The target x and y appear in the same panel. The meter keeps reading with the CIE 1931 observer; only the target changes.
 
 ### HDR targets
 

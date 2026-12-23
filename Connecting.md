@@ -31,7 +31,7 @@ The Pi runs its own Wi-Fi access point.
 - **Network name:** `PGenerator`
 - **Password:** `PGenerator`
 
-Join it, then open `http://10.10.10.1`. You can change the network name and password under **Connectivity → WiFi Access Point**.
+Join it, then open `http://10.10.10.1`. You can change the network name and password under **Connectivity → WiFi Access Point**. PGenerator+ confirms the change and shows how to reconnect before the Wi-Fi restarts.
 
 ![Joining the PGenerator Wi-Fi network](images/join-wifi-pan.png)
 

@@ -46,7 +46,17 @@ With Resolve, the Pi connects out to the calibration software. This is useful wh
 
 **Patch Size Override** forces a patch size if the software's own size is not what you want, and **Force centered patch** keeps the patch in the middle of the screen.
 
-For Calman workflows that expect a local Resolve connection, the repository includes `tools/PGenerator-Resolve-Redirect.bat`, which forwards Calman's local port 20002 to the Pi.
+Some Calman workflows expect a Resolve connection on the same computer. Windows can forward the local port to the Pi. In a Command Prompt opened as administrator, with your Pi's address in place of `PI_ADDRESS`:
+
+```
+netsh interface portproxy add v4tov4 listenport=20002 listenaddress=0.0.0.0 connectport=20002 connectaddress=PI_ADDRESS
+```
+
+To undo it:
+
+```
+netsh interface portproxy delete v4tov4 listenport=20002 listenaddress=0.0.0.0
+```
 
 ## Dolby Vision
 

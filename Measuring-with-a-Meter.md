@@ -25,9 +25,9 @@ Every setting is explained in [Calibration settings](Calibration-Settings), and 
 
 1. Under **Series Measurements**, choose **Greyscale** or **Color**, then a series from the list.
 2. Click **Read Series**. Each patch is shown and read in turn, and its thumbnail gets a coloured border as it is measured.
-3. To read again, click a thumbnail to select that patch, then use **Read Once**, or **Continuous** to keep reading it while you adjust the display. **Read Selection** reads only the patches you have selected.
+3. To read again, click a thumbnail to select that patch, then use **Read Once**, or **Continuous** to keep reading it while you adjust the display. **Read Selection** reads only the patches you have selected. A selected patch stays on the display, also when you open another workspace, until you click its thumbnail again or choose another patch.
 
-**Stop** ends a run. **Clear Chart Data** removes the readings of the current series. Each series keeps its own readings, so you can switch between series and come back. Your browser asks for confirmation before it closes or reloads the page during a run.
+**Stop** ends a run. **Clear Chart Data** removes the readings of the current series. To compare a new read with the last one as it runs, turn on [Keep Chart Data When Reading Series](Calibration-Settings#patterns-and-measurement). Each series keeps its own readings, so you can switch between series and come back. Your browser asks for confirmation before it closes or reloads the page during a run.
 
 Opening the Calibration workspace asks whether to continue the last session or start a new one, and the readings are saved on the Pi as a named session. See [Sessions](Sessions).
 
@@ -56,7 +56,7 @@ Opening the Calibration workspace asks whether to continue the last session or s
 
 ### Custom series
 
-**Custom Series…** in either list opens the series manager. You can create your own greyscale, colour or 3D LUT lattice series, and import patch lists from a CalMAN CSV, a ColourSpace CSV or a CalMAN CCFX file. A custom series is written for one signal mode and range, and is only offered while the Pi is sending that signal, unless you tick **Show all modes & ranges**. Series can be exported as CalMAN or ColourSpace CSV.
+**Custom Series…** in either list opens the series manager. You can create your own greyscale, colour or 3D LUT lattice series, and import patch lists from a CalMAN CSV, a ColourSpace CSV or a CalMAN CCFX file. A custom series is written for one signal mode and range, and is only offered while the Pi is sending that signal, unless you tick **Show all modes & ranges**. An imported Dolby Vision CSV keeps its 12-bit codes, and its xyY or XYZ columns are used as the targets. Series can be exported as CalMAN or ColourSpace CSV.
 
 ## Greyscale charts
 
@@ -88,7 +88,7 @@ Options under the charts:
 
 - **CIE chromaticity chart:** squares are targets, dots are measurements, and the triangle is the target colour space. Drag to pan, scroll to zoom, double-click to reset. **3D View** adds luminance as height. The checkboxes above the chart show or hide the targets, drop lines, gamut triangle, spectral locus and ΔY rings.
 - **RGB and xyY bars** and the detail panel show the selected colour: target and measured xy, luminance, and ΔE.
-- **ΔE chart:** the error of every patch. Bars are green under 1, orange under 3 and red above. **Color ΔE** chooses the formula.
+- **ΔE chart:** the error of every patch. Bars are green under 1, orange under 3 and red above. **Color ΔE** chooses the formula, ΔE 2000 by default.
 - **Series Averages** and **Color Readings** list the numbers behind the charts.
 
 ### Luminance error

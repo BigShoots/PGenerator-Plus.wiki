@@ -9,8 +9,8 @@ Starting points for each signal mode. They are the values PGenerator+ itself use
 | **Colour format** | YCbCr 4:4:4 for TV and movies; RGB for PC and console | YCbCr 4:4:4 | RGB (set automatically) | YCbCr 4:4:4 |
 | **Bit depth** | 10-bit | 10-bit | 8-bit (set automatically) | 10-bit |
 | **Range** | Limited for TV and movies; Full for PC and console | Limited | Full (set automatically) | Limited |
-| **Colorimetry** | BT.709 | BT.2020 | BT.2020 | BT.2020 |
-| **Target colour space** | BT.709 | DCI-P3 / D65 | DCI-P3 / D65 | BT.2020 |
+| **Colorimetry** | BT.709 | BT.2020 | Default | BT.2020 |
+| **Target colour space** | BT.709 | P3-D65 | P3-D65 | BT.2020 |
 | **Target gamma** | BT.1886 for movies; 2.2 for PC and console | ST 2084 (PQ) | ST 2084 (PQ) | HLG |
 | **White point** | D65 | D65 | D65 | D65 |
 | **LG Auto Cal** | Greyscale + 3D LUT | Greyscale + matrix 3D LUT + tone map | Greyscale + DV config | Not available; measurements only |
@@ -27,7 +27,7 @@ Calibrate with the signal format the display normally receives.
 
 The Auto Cal wizard asks this question and sets the output for you. For HDR10, YCbCr 4:4:4 Limited is the recommended choice; RGB works for PC and console sources.
 
-**Resolution:** any mode the display accepts works for measuring. The LG reference settings use 1080p at 24 Hz.
+**Resolution:** any mode the display accepts works for measuring. The default is 1080p at 60 Hz. The LG reference settings use 1080p at 24 Hz.
 
 ### Which SDR gamma?
 
@@ -41,20 +41,26 @@ The Auto Cal wizard asks this question and sets the output for you. For HDR10, Y
 | --- | --- |
 | EOTF | ST 2084 (PQ) |
 | Colorimetry | BT.2020 |
-| Primaries (metadata) | DCI-P3 / D65 |
+| Primaries (metadata) | P3-D65 |
 | Max Luma / Min Luma | 1000 / 0.005 nits |
 | MaxCLL / MaxFALL | 1000 / 400 |
 
-The metadata decides how many TVs tone-map, so measure with the values your content uses; 1000 nits is the most common mastering level. In **Calibration**, set **Target Colorspace** to DCI-P3 / D65 and turn on **HDR Roll-off: BT.2390** to compare against a target that rolls off at the display's peak, as a tone-mapping display does.
+The metadata decides how many TVs tone-map, so measure with the values your content uses; 1000 nits is the most common mastering level. In **Calibration**, set **Target Colorspace** to P3-D65 and turn on **HDR Roll-off: BT.2390** to compare against a target that rolls off at the display's peak, as a tone-mapping display does.
 
 During HDR10 Auto Cal the greyscale is calibrated in a fixed 2.2 space and then verified against PQ; the gamma target is not a choice.
+
+### Which white point?
+
+Use D65 unless you have a reason not to. If your display measures D65 but looks different from another screen beside it, try an [alternative white point](Calibration-Settings#alternative-white-point), which is worked out from your display's own spectrum.
 
 ## Dolby Vision
 
 | Setting | Value |
 | --- | --- |
 | Transport | **Standard** |
+| Colorimetry | **Default** |
 | Map Mode | **Relative** to calibrate, **Absolute** to verify against mastering levels |
+| DV patch range | **Auto** |
 | Max Luma / Min Luma | 1000 / 0.005 nits, or **Use display peak & black** |
 | MaxCLL / MaxFALL | 1000 / 400 |
 
@@ -66,6 +72,7 @@ When Dolby Vision is selected, PGenerator+ sets the HDMI format itself (RGB, 8-b
 | --- | --- | --- |
 | **Patch Size** | 10% Window | 10% APL (window on black) |
 | **Pattern Insertion** | On | Off |
+| **Stabilization Pattern** | Off | Optional |
 | **Low Light Handler** | On | On |
 | **Meter Profile** | The profile for your model, or the generic one for the technology (WOLED or QD-OLED) | The profile for your model or backlight type |
 | **Observer** | CIE 1931 2° | CIE 1931 2° |
@@ -78,7 +85,7 @@ See [Calibration settings](Calibration-Settings) for what each setting does.
 
 ## LG TV picture settings
 
-The reference starting settings for an LG OLED before Auto Cal. [Automation](Automation) applies them for you; for a manual Auto Cal, set them with the remote or in [Display Control](LG-TV-Control#display-control) after the wizard's reset step.
+The reference starting settings for an LG OLED before Auto Cal. [Automation](Automation) applies them for you; for a manual Auto Cal, set them with the remote or in [Display Control](LG-TV-Control#display-control) after the wizard's reset step. In SDR, the reset step sets contrast and brightness for you. 2026 LG TVs start with an SDR contrast of 95, which clips near white, so check that it is 85 if you calibrate another way.
 
 | Control | SDR | HDR10 | Dolby Vision |
 | --- | --- | --- | --- |

@@ -24,6 +24,8 @@ The **Display Profiler** makes an ICC profile for a computer monitor or a TV use
 | **Calibration** | **Calibration with VCGT** for an uncalibrated display where the operating system loads video card curves. **Calibration without VCGT** builds the correction into the profile (MHC2 on Windows). **No calibration** for a TV or display that is already calibrated internally. |
 | **ICC format and CICP** | **Automatic** uses ICC v4.4 with CICP for KDE HDR and ICC v2.2 otherwise. For v4.4 you can set the four CICP code points (primaries, transfer, matrix, range). |
 
+With calibration on, the profile brings white and the greys to the [white point](Calibration-Settings#white-point) set in Calibration, D65 by default.
+
 For HDR cLUT profiles, **B2A cLUT cube** sets the size of the inverse table: 33³, or 65³ for more detail at a much longer build time.
 
 ### 2. Patch generator

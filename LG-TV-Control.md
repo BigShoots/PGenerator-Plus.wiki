@@ -41,6 +41,7 @@ Which controls appear depends on the TV model, firmware, signal and picture mode
 - **Refresh Settings** reads the values from the TV again.
 - **Verify this TV** reads which settings this TV supports in the current input and picture mode. It changes nothing.
 - **Reset Picture Mode** resets the active picture mode to its defaults.
+- **Remove Calibration** (SDR picture modes only) deletes the 1D and 3D LUTs stored in the active picture mode and returns it to the TV's factory colour data. Brightness, contrast and the other menu settings stay as they are. It cannot be undone, but you can upload a saved calibration again from [Calibration History](#calibration-history). The picture reset in the TV's own menu keeps the stored LUTs.
 - **Apply to All Inputs** copies the active picture mode's settings to the same mode on every other input, like **Picture → Apply to All Inputs** on the TV. What those inputs held for that mode is overwritten and cannot be recovered, so use it after calibrating, when you are happy with the mode.
 
 The **HDMI-CEC** controls in the [Live Information panel](Web-UI-Tour#the-live-information-panel) can power the TV on, put it in standby and change the volume, with or without a network connection.
@@ -50,4 +51,22 @@ The **HDMI-CEC** controls in the [Live Information panel](Web-UI-Tour#the-live-i
 Every 1D LUT, 3D LUT and Dolby Vision configuration that Auto Cal uploads is kept under **Calibration History**, with the TV model, picture mode and signal it was made for.
 
 - **Download** saves the file.
-- **Reupload** sends it to the TV again. Switch the Pi to the signal the item was made for first (SDR, HDR10 or Dolby Vision). Reupload restores only that item, not the whole picture mode.
+- **Reupload** sends it to the TV again. Switch the Pi to the signal the item was made for first (SDR, HDR10 or Dolby Vision). Reupload restores only that item. The rest of the picture mode stays as it is.
+- **Fine tune** (3D LUTs) makes a saved LUT more accurate. See below.
+
+### Fine tuning a 3D LUT
+
+Fine tune loads a saved 3D LUT on the TV, measures colours through it, corrects what is still off and measures again. It works on any saved SDR or HDR10 LUT.
+
+1. Switch the Pi to the signal the LUT was made for, and the TV to the same picture mode. The picture mode has to hold the greyscale (1D LUT) the 3D LUT was made with. If you have calibrated that mode again since, reupload the matching 1D LUT first.
+2. Put the meter on the screen.
+3. Click **Fine tune** on the LUT and confirm. A window shows each step and the average and highest ΔE 2000 of every round. It takes 5 to 15 minutes.
+
+The new LUT is kept only if it measures better, and it is added to Calibration History. The original stays there too. **Stop** ends early and leaves the best LUT measured so far on the TV.
+
+Greys are not changed. If white and the palest colours are what is left, calibrate greyscale again.
+
+How much it helps depends on the signal and the panel:
+
+- **SDR:** on an LG C1, the average ColorChecker error went from 1.9 to 0.6 ΔE 2000.
+- **HDR10:** it is mainly for tandem OLEDs (LG G5, G6 and the 77 and 83 inch C6). LG TVs take only a matrix LUT in HDR10, and on other OLEDs that matrix is usually already as close as it can get. On the same C1 no correction measured better, so the original LUT stayed.
