@@ -56,17 +56,17 @@ Every 1D LUT, 3D LUT and Dolby Vision configuration that Auto Cal uploads is kep
 
 ### Fine tuning a 3D LUT
 
-Fine tune loads a saved 3D LUT on the TV, measures colours through it, corrects what is still off and measures again. It works on any saved SDR or HDR10 LUT.
+Fine tune loads a saved 3D LUT on the TV, measures colours through it, corrects what is still off and measures again. It works on any saved SDR or HDR10 LUT. Auto Cal already does this as its last step when you choose [Matrix + Fine tune](LG-Auto-Cal#matrix--fine-tune).
 
 1. Switch the Pi to the signal the LUT was made for, and the TV to the same picture mode. The picture mode has to hold the greyscale (1D LUT) the 3D LUT was made with. If you have calibrated that mode again since, reupload the matching 1D LUT first.
 2. Put the meter on the screen.
-3. Click **Fine tune** on the LUT and confirm. A window shows each step and the average and highest ΔE 2000 of every round. It takes 5 to 15 minutes.
+3. Click **Fine tune** on the LUT and confirm. A window shows each step and the average and highest ΔE 2000 of every round. It usually takes 5 to 20 minutes in SDR and 15 to 25 minutes in HDR10.
 
-The new LUT is kept only if it measures better, and it is added to Calibration History. The original stays there too. **Stop** ends early and leaves the best LUT measured so far on the TV.
+A correction is kept only if the average error goes down and the highest does not go up. The new LUT is added to Calibration History. The original stays there too. **Stop** ends early and leaves the best LUT measured so far on the TV.
 
 Greys are not changed. If white and the palest colours are what is left, calibrate greyscale again.
 
 How much it helps depends on the signal and the panel:
 
 - **SDR:** on an LG C1, the average ColorChecker error went from 1.9 to 0.6 ΔE 2000.
-- **HDR10:** it is mainly for tandem OLEDs (LG G5, G6 and the 77 and 83 inch C6). LG TVs take only a matrix LUT in HDR10, and on other OLEDs that matrix is usually already as close as it can get. On the same C1 no correction measured better, so the original LUT stayed.
+- **HDR10:** on an LG C2, a matrix LUT went from 0.74 to 0.42 ΔE 2000 on the ColorChecker, and the highest error from 4.3 to 1.0. Saturated colours gain the most, because a matrix leaves them too dim.

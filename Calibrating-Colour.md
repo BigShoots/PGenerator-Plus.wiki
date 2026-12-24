@@ -38,11 +38,11 @@ LG Auto Cal does this for you after greyscale, in a way that depends on the sign
 
 | Signal | What Auto Cal does for colour |
 | --- | --- |
-| **SDR** | Measures a profiling series (63 patches with the recommended Hybrid 3³), solves a 3D LUT for BT.709 and uploads it to the picture mode. |
-| **HDR10** | Measures white, red, green, blue and black, and uploads a matrix 3D LUT that maps the panel to the P3 target, then the tone map. On tandem OLEDs it then measures 12 colours through the LUT and corrects it. |
+| **SDR** | Measures 5 patches, uploads a matrix 3D LUT for BT.709, then measures 36 colours through it and corrects the LUT. Larger profiling series are available too. |
+| **HDR10** | Measures white, red, green, blue and black, uploads a matrix 3D LUT that maps the panel to the P3 target, then the tone map. It then measures 50 colours through the LUT and corrects it. |
 | **Dolby Vision** | Measures black, white, red, green and blue, and uploads a Dolby Vision configuration with the panel's real primaries. The TV's Dolby Vision engine does the rest. |
 
-**Full Auto Cal** runs greyscale and colour in one pass. To redo only the colour stage, use **3D LUT** (or **DV Config**) in the Auto Cal group. In SDR you can choose a larger profiling series for more accuracy at the cost of time: Hybrid 5³ (161 patches) or Hybrid 9³ (765 patches). To improve a 3D LUT you already have, [fine tune it](LG-TV-Control#fine-tuning-a-3d-lut), which takes 5 to 15 minutes.
+**Full Auto Cal** runs greyscale and colour in one pass. To redo only the colour stage, use **3D LUT** (or **DV Config**) in the Auto Cal group. The recommended method is [Matrix + Fine tune](LG-Auto-Cal#matrix--fine-tune). In SDR you can choose a profiling series instead, from Skeleton (45 patches) to Hybrid 9³ (765 patches), and fine tune the result. To improve a 3D LUT you already have, [fine tune it](LG-TV-Control#fine-tuning-a-3d-lut).
 
 See [LG Auto Cal](LG-Auto-Cal).
 

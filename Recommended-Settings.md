@@ -13,7 +13,7 @@ Starting points for each signal mode. They are the values PGenerator+ itself use
 | **Target colour space** | BT.709 | P3-D65 | P3-D65 | BT.2020 |
 | **Target gamma** | BT.1886 for movies; 2.2 for PC and console | ST 2084 (PQ) | ST 2084 (PQ) | HLG |
 | **White point** | D65 | D65 | D65 | D65 |
-| **LG Auto Cal** | Greyscale + 3D LUT | Greyscale + matrix 3D LUT + tone map | Greyscale + DV config | Not available; measurements only |
+| **LG Auto Cal** | Greyscale + 3D LUT | Greyscale + 3D LUT + tone map | Greyscale + DV config | Not available; measurements only |
 
 ## Output settings by use
 
@@ -116,10 +116,10 @@ After the calibration, 100% white usually lands about 15% lower than the value y
 
 | Option | Recommendation |
 | --- | --- |
-| **3D LUT profiling** | Hybrid 3³ (63 patches) for SDR. HDR10 always uses the 5-patch matrix, and Dolby Vision a 5-patch configuration. |
+| **3D LUT builder or profiling** | [Matrix + Fine tune](LG-Auto-Cal#matrix--fine-tune) for SDR and HDR10. Dolby Vision always uses a 5-patch configuration. |
 | **Target ΔE** | 0.5 ΔE ITP. The closest result is kept if it cannot be reached. |
 | **Dark Detail** | On if shadow accuracy matters to you. Adds about 20 minutes. |
-| **Tone Mapping Shadow Fix** | HDR10: on if shadows look lifted after calibration. Adds about 20 minutes. |
+| **Tone Mapping Shadow Fix** | HDR10: on. Adds about 5 minutes. |
 | **Pre-cal and post-cal reports** | On for a first calibration, so you can see what changed. |
 | **Apply to All Inputs** | After you are happy with the result, so every HDMI input uses the calibration. |
 

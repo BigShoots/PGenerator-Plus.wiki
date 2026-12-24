@@ -68,6 +68,10 @@ Opening the Calibration workspace asks whether to continue the last session or s
 - **EOTF tracking:** with **Absolute** on, readings on target lie on the dashed line. **Per-channel** and **Log scale** change the view.
 - **Luminance:** measured luminance at each step, with the measured peak.
 
+The EOTF and luminance charts have a zoom box around the selected patch, or the last one read while a series runs. The dashed line with the square is the target, and the other line and dot are the measurement.
+
+While a series runs, the charts keep the last reading up until the next one arrives. The patch bar shows the patch being measured.
+
 The panel on the left shows the selected patch: luminance, colour temperature, xy, the code values sent, and the measured and target XYZ.
 
 Options under the charts:
