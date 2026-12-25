@@ -37,7 +37,7 @@ At the top, give the job a **Job name** and choose the **Signal format** (SDR, H
 | **Before Readings** | Measures the display before calibrating, with this job's settings. |
 | **AutoCal** | Greyscale, then a 3D LUT (or the Dolby Vision panel configuration). |
 | **Apply to All Inputs** | Afterwards, copies the picture mode's settings to the same mode on every input. |
-| **After Readings** | Measures the final result and checks it against the quality limits. An OLED first rests on black for 20 seconds (90 seconds after a Thorough HDR10 fine tune), and again for 25 seconds between the greyscale and the ColorChecker, unless the job's settle time is 0. |
+| **After Readings** | Measures the final result and checks it against the quality limits. An OLED first rests on black for 90 seconds, and again for 25 seconds between the greyscale and the ColorChecker, unless the job's settle time is 0. |
 | **Measurement Sweeps** | Which series to measure before and after: Greyscale (21 points), ColorChecker (30 patches), Saturation (24 patches). |
 | **Switch off panel protection (TPC/GSR) while measuring** | Stops the OLED's static-brightness limiter dimming long test patterns. Sent to 2020 and newer LG OLEDs, and switched back on when the run ends. |
 | **Calibration level** | Fast, Standard, Thorough or Advanced, as in the [Auto Cal wizard](LG-Auto-Cal#running-full-auto-cal). Advanced shows the options below. |

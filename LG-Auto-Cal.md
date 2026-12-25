@@ -43,8 +43,8 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
    | Level | SDR | HDR10 |
    | --- | --- | --- |
    | **Fast** | Greyscale and a matrix 3D LUT from 5 patches | The same |
-   | **Standard** | Fast, plus a fine tune with 36 colours | Fast, plus the Tone Mapping Shadow Fix and a fine tune with 50 colours |
-   | **Thorough** | Dark Detail, then a fine tune with 96 colours at 25%, 50% and 75% stimulus | Dark Detail, the Tone Mapping Shadow Fix, then a fine tune with 93 colours from 25% stimulus up to the brightest level the TV can show |
+   | **Standard** | Fast, plus a fine tune with 36 colours | Fast, plus the Tone Mapping Shadow Fix and a fine tune with 53 colours |
+   | **Thorough** | Dark Detail, then a fine tune with 96 colours at 25%, 50% and 75% stimulus | Dark Detail, the Tone Mapping Shadow Fix, then a fine tune with 98 colours from 25% stimulus up to the brightest level the TV can show |
    | **Advanced** | Shows the separate settings below | The same |
 
    In SDR, Standard takes about 5 minutes longer than Fast, and Thorough about 30 minutes longer than Standard. In HDR10, Standard takes about 20 minutes longer than Fast, and Thorough about 45 minutes longer than Standard. Dolby Vision has Standard, and Thorough, which adds Dark Detail.
@@ -71,7 +71,7 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
     - **Fine tune**, if you chose it: colours are measured through the 3D LUT and the LUT is corrected. This is the last step.
 
     One card shows the whole run: the list of steps, what is being measured, a progress bar and a short note about the step. The charts do not move during the Tone Mapping Shadow Fix; the card shows how each grey measures against its target.
-13. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after. An OLED first rests on black for 20 seconds (90 seconds after a Thorough HDR10 fine tune), and again for 25 seconds between the greyscale and the ColorChecker, because it reads slightly high right after bright patches.
+13. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after. An OLED first rests on black for 90 seconds, and again for 25 seconds between the greyscale and the ColorChecker, because it reads dark greys too bright right after bright patches. The run card counts the time down, and **Start readings now** skips it.
 14. **Apply to all inputs:** the calibration belongs to the picture mode on the HDMI input in use. To use it on every input, click **Apply to All Inputs** on the finish screen. The TV copies the picture mode's settings to the same mode on every other input, replacing what they held, and its answer appears next to the button. This works on 2021 and newer TVs. On other sets, open the TV's advanced picture settings for the mode and choose **Apply to all inputs**.
 
 **Stop** ends the run at any time. A run survives reloading the web page, so you can close the browser and check back later. Your browser asks for confirmation before it closes or reloads the page during a run.
@@ -92,14 +92,14 @@ To calibrate several picture modes or signal formats in one unattended run, use 
 Matrix + Fine tune is the default way to build a 3D LUT in SDR and HDR10:
 
 1. White, red, green, blue and black are measured, and a matrix 3D LUT is made from them and loaded on the TV.
-2. A set of colours is measured through that LUT: 36 in SDR and 50 in HDR10. They include pale colours, the hues between the primaries, and different brightness levels.
+2. A set of colours is measured through that LUT: 36 in SDR and 53 in HDR10. They include pale colours, the hues between the primaries, and different brightness levels. In HDR10 red is also read just inside the edge of the P3 gamut, and so is orange in the Thorough set, because some TVs lose a quarter of their brightness in those colours right at the edge.
 3. The parts of the LUT that are off are corrected, and the colours that moved are measured again. If the average is still over 0.5 ΔE 2000 or any colour is over 1, a second correction can follow.
 
 A correction is kept only if the average error goes down and the highest does not go up. Greys are not changed, so the greyscale calibration stays as it is.
 
 Allow about 6 minutes in SDR and 10 to 20 minutes in HDR10.
 
-The Thorough fine tune works the same way with 96 colours in SDR and 93 in HDR10, and also covers dim colours. It improves colours between the ones that the ColorChecker and saturation series show. Allow about 40 minutes in SDR or HDR10.
+The Thorough fine tune works the same way with 96 colours in SDR and 98 in HDR10, and also covers dim colours. It improves colours between the ones that the ColorChecker and saturation series show. Allow about 40 minutes in SDR or HDR10.
 
 Results on two TVs, as average and highest ΔE 2000 with luminance included:
 
@@ -118,6 +118,8 @@ The Thorough fine tune on an LG C1 in HDR10, measured with the [HDR Content Colo
 | Skin tones | 0.73 / 1.40 | 0.48 / 0.90 |
 | Dim colours | 0.71 / 1.80 | 0.55 / 1.14 |
 | Bright colours | 2.97 / 8.10 | 0.76 / 1.36 |
+
+On an LG C2 in HDR10, the HDR Content Colours series measured 0.56 / 1.56 after a Thorough fine tune.
 
 The bright patches of a fine tune leave an OLED reading high near black for a few minutes. Let it rest for about 3 minutes before you measure dark greys.
 

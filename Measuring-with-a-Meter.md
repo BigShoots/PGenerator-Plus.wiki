@@ -92,7 +92,7 @@ Options under the charts:
 ![Colour charts](images/charts-color.png)
 
 - **CIE chromaticity chart:** squares are targets, dots are measurements, and the triangle is the target colour space. Drag to pan, scroll to zoom, double-click to reset. **3D View** adds luminance as height. The checkboxes above the chart show or hide the targets, drop lines, gamut triangle, spectral locus and ΔY rings.
-- **RGB and xyY bars** and the detail panel show the selected colour: target and measured xy, luminance, and ΔE.
+- **RGB and xyY bars** and the detail panel show the selected colour: target and measured xy, luminance, and ΔE. The bars use one fixed scale with marks at 5% and 20%, so a longer bar always means a larger error. When the CIE chart is enlarged, they stay beside it if the window is wide enough.
 - **ΔE chart:** the error of every patch. Bars are green under 1, orange under 3 and red above. **Color ΔE** chooses the formula, ΔE 2000 by default.
 - **Series Averages** and **Color Readings** list the numbers behind the charts.
 
