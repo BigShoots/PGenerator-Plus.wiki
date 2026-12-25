@@ -116,6 +116,7 @@ After the calibration, 100% white usually lands about 15% lower than the value y
 
 | Option | Recommendation |
 | --- | --- |
+| **Calibration level** | Standard. Choose Thorough if you have the time and want dim and in-between colours to be as close as possible. The options below are what Advanced shows. |
 | **3D LUT builder or profiling** | [Matrix + Fine tune](LG-Auto-Cal#matrix--fine-tune) for SDR and HDR10. Dolby Vision always uses a 5-patch configuration. |
 | **Target ΔE** | 0.5 ΔE ITP. The closest result is kept if it cannot be reached. |
 | **Dark Detail** | On if shadow accuracy matters to you. Adds about 20 minutes. |

@@ -50,6 +50,7 @@ Opening the Calibration workspace asks whether to continue the last session or s
 | Classic, Classic + Primaries | The 24 ColorChecker Classic colours, optionally with the six 100% primaries and secondaries. |
 | HCFR GCD Classic, HCFR GCD + Primaries | The same colours with HCFR's values, for comparing with HCFR. |
 | ColorChecker SG, SG Skin Tones | Up to 96 colours, or the 19 skin tones. Colours outside the target colour space are left out. |
+| HDR Content Colours, Extended | Up to 50 or 120 colours at the brightness they have in HDR pictures: skin in light and shade, skies, plants, fire and lamps. The extended one adds greys and pale and strong colours at two brightness levels. For HDR10 and absolute Dolby Vision. |
 | Sat Sweep | Saturation steps for each primary and secondary. |
 | HCFR Constant Luminance Sat Sweep | A saturation sweep that holds each hue's luminance. |
 | MacLeod-Boynton series | Special-purpose series for the cone-response observers. They need a spectrophotometer. |

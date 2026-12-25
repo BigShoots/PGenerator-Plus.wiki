@@ -38,16 +38,27 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
 
    ![The Full Auto Cal wizard](images/autocal-wizard.png)
 
-5. **Options:**
+5. **Options:** the **Calibration level** sets how thorough the run is.
+
+   | Level | SDR | HDR10 |
+   | --- | --- | --- |
+   | **Fast** | Greyscale and a matrix 3D LUT from 5 patches | The same |
+   | **Standard** | Fast, plus a fine tune with 36 colours | Fast, plus the Tone Mapping Shadow Fix and a fine tune with 50 colours |
+   | **Thorough** | Dark Detail, then a fine tune with 96 colours at 25%, 50% and 75% stimulus | Dark Detail, the Tone Mapping Shadow Fix, then a fine tune with 93 colours from 25% stimulus up to the brightest level the TV can show |
+   | **Advanced** | Shows the separate settings below | The same |
+
+   In SDR, Standard takes about 5 minutes longer than Fast, and Thorough about 30 minutes longer than Standard. In HDR10, Standard takes about 20 minutes longer than Fast, and Thorough about 45 minutes longer than Standard. Dolby Vision has Standard, and Thorough, which adds Dark Detail.
+
+   The separate settings are:
    - **Dark Detail** measures extra patches in the dark end instead of interpolating them. Adds about 20 minutes.
    - **Tone Mapping Shadow Fix** (HDR10 only) corrects the brightness error the TV's tone mapping adds, from 5% grey up to where its highlight roll-off starts. Adds about 5 minutes.
    - **DV patch range** (Dolby Vision only) sets the code range of the calibration patches. See [Dolby Vision patch range](#dolby-vision-patch-range).
-   - **3D LUT builder** (HDR10) and **3D LUT profiling** (SDR) set how the 3D LUT is made. **Matrix + Fine tune** is recommended for both. See [Matrix + Fine tune](#matrix--fine-tune).
+   - **3D LUT builder** (HDR10) and **3D LUT profiling** (SDR) set how the 3D LUT is made. **Matrix + Fine tune** is recommended for both, and **Matrix + Thorough fine tune** measures more colours. See [Matrix + Fine tune](#matrix--fine-tune).
      - HDR10 also offers **Matrix only** (5 patches), which is faster and leaves saturated colours dimmer than their target.
      - SDR also offers Matrix only (5), Skeleton (45), Hybrid 3³ (63), Hybrid 5³ (161), Hybrid 9³ (765) and lattice series. Tick **Fine tune after profiling** to add a fine tune to any of these.
 
      Every choice produces a 17³ or 33³ 3D LUT, depending on what the TV model uses.
-6. **Calibration targets:** choose the white point. The choices are the same as in the Calibration workspace, including the [alternative white point](Calibration-Settings#alternative-white-point).
+6. **Calibration targets:** choose the white point. It starts on the one set in the Calibration workspace. The choices are the same as in the Calibration workspace, including the [alternative white point](Calibration-Settings#alternative-white-point).
 7. **What will this display be used for?** This sets the HDMI format the calibration is built on: **PC Monitor** (RGB Full, 10-bit), **TV / Movies** (YCbCr 4:4:4 Limited, 10-bit), **Game Console** (RGB Full, 10-bit), or **Keep current output settings**. Dolby Vision skips this step, because its format is fixed.
 8. **Pre-cal report:** PGenerator+ measures the display as it is now, with the output format and white you just chose, for the before side of the report. You can skip this.
 9. **Gamma target** (SDR): **BT.1886** for movies and TV in a dim room, **Gamma 2.2** for PC monitors, consoles and brighter rooms, or **sRGB** for desktop work. HDR10 and Dolby Vision have a fixed target.
@@ -60,7 +71,7 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
     - **Fine tune**, if you chose it: colours are measured through the 3D LUT and the LUT is corrected. This is the last step.
 
     One card shows the whole run: the list of steps, what is being measured, a progress bar and a short note about the step. The charts do not move during the Tone Mapping Shadow Fix; the card shows how each grey measures against its target.
-13. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after. An OLED first rests on black for 20 seconds, and again for 25 seconds between the greyscale and the ColorChecker, because it reads slightly high right after bright patches.
+13. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after. An OLED first rests on black for 20 seconds (90 seconds after a Thorough HDR10 fine tune), and again for 25 seconds between the greyscale and the ColorChecker, because it reads slightly high right after bright patches.
 14. **Apply to all inputs:** the calibration belongs to the picture mode on the HDMI input in use. To use it on every input, click **Apply to All Inputs** on the finish screen. The TV copies the picture mode's settings to the same mode on every other input, replacing what they held, and its answer appears next to the button. This works on 2021 and newer TVs. On other sets, open the TV's advanced picture settings for the mode and choose **Apply to all inputs**.
 
 **Stop** ends the run at any time. A run survives reloading the web page, so you can close the browser and check back later. Your browser asks for confirmation before it closes or reloads the page during a run.
@@ -88,6 +99,8 @@ A correction is kept only if the average error goes down and the highest does no
 
 Allow about 6 minutes in SDR and 10 to 20 minutes in HDR10.
 
+The Thorough fine tune works the same way with 96 colours in SDR and 93 in HDR10, and also covers dim colours. It improves colours between the ones that the ColorChecker and saturation series show. Allow about 40 minutes in SDR or HDR10.
+
 Results on two TVs, as average and highest ΔE 2000 with luminance included:
 
 | TV and signal | Series | Before | Matrix + Fine tune |
@@ -96,6 +109,17 @@ Results on two TVs, as average and highest ΔE 2000 with luminance included:
 | LG C2, HDR10 | Saturation | Matrix only: 0.81 / 3.23 | 0.41 / 0.93 |
 | LG C1, SDR | ColorChecker | Hybrid 3³: 1.00 / 2.53 | 0.47 / 1.66 |
 | LG C1, SDR | Saturation | Hybrid 3³: 0.90 / 1.40 | 0.16 / 1.33 |
+
+The Thorough fine tune on an LG C1 in HDR10, measured with the [HDR Content Colours Extended](Measuring-with-a-Meter#colour-series) series:
+
+| Patches | Matrix only | Matrix + Thorough fine tune |
+| --- | --- | --- |
+| All 118 (white and black are not scored) | 1.12 / 8.10 | 0.50 / 1.36 |
+| Skin tones | 0.73 / 1.40 | 0.48 / 0.90 |
+| Dim colours | 0.71 / 1.80 | 0.55 / 1.14 |
+| Bright colours | 2.97 / 8.10 | 0.76 / 1.36 |
+
+The bright patches of a fine tune leave an OLED reading high near black for a few minutes. Let it rest for about 3 minutes before you measure dark greys.
 
 In HDR10, very bright and fully saturated red can stay off by about 6 ΔE 2000, because the panel cannot make that red bright enough. The ColorChecker and saturation series do not go that bright. Matrix + Fine tune has not been tested on a tandem OLED (LG G5, G6 and the 77 and 83 inch C6).
 
