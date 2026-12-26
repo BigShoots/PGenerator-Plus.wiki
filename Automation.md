@@ -37,12 +37,12 @@ At the top, give the job a **Job name** and choose the **Signal format** (SDR, H
 | **Before Readings** | Measures the display before calibrating, with this job's settings. |
 | **AutoCal** | Greyscale, then a 3D LUT (or the Dolby Vision panel configuration). |
 | **Apply to All Inputs** | Afterwards, copies the picture mode's settings to the same mode on every input. |
-| **After Readings** | Measures the final result and checks it against the quality limits. An OLED first rests on black for 90 seconds, and again for 25 seconds between the greyscale and the ColorChecker, unless the job's settle time is 0. |
+| **After Readings** | Measures the final result and checks it against the quality limits. An OLED first rests on black for 90 seconds in SDR or 120 seconds in HDR10 and Dolby Vision, and again for 25 seconds between the greyscale and the ColorChecker, unless the job's settle time is 0. |
 | **Measurement Sweeps** | Which series to measure before and after: Greyscale (21 points), ColorChecker (30 patches), Saturation (24 patches). |
 | **Switch off panel protection (TPC/GSR) while measuring** | Stops the OLED's static-brightness limiter dimming long test patterns. Sent to 2020 and newer LG OLEDs, and switched back on when the run ends. |
 | **Calibration level** | Fast, Standard, Thorough or Advanced, as in the [Auto Cal wizard](LG-Auto-Cal#running-full-auto-cal). Advanced shows the options below. |
 | **Dark Detail** | Measures extra shadow patches between the standard greyscale points. Adds about 20 minutes. |
-| **Tone Mapping Shadow Fix** | HDR10 only. Corrects the brightness error the TV's tone mapping adds, from 5% grey up to the highlight roll-off. Adds about 5 minutes. |
+| **Tone Mapping Shadow Fix** | HDR10. Corrects the brightness error the TV's tone mapping adds, from 5% grey up to the highlight roll-off. Adds about 5 minutes. Dolby Vision jobs [always run it](LG-Auto-Cal#shadow-fix-in-dolby-vision), which adds about 7 minutes. |
 | **3D LUT builder** | HDR10 only. [Matrix + Fine tune](LG-Auto-Cal#matrix--fine-tune) (recommended, adds 10 to 20 minutes), Matrix + Thorough fine tune (adds about 40 minutes) or Matrix only (5 patches). |
 | **3D LUT profiling** | SDR only. Matrix + Fine tune (recommended), Matrix + Thorough fine tune, Matrix only (5), Skeleton (45), Hybrid 3³ (63), Hybrid 5³ (161), Hybrid 9³ (765), or a lattice of 27, 125 or 729 patches. |
 | **Fine tune after profiling** | SDR only. Measures 36 colours through the LUT made by the chosen profiling series and corrects it. Adds about 5 to 20 minutes. |

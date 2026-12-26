@@ -58,7 +58,7 @@ Finished profiles are kept under **Profile History**:
 - **Download Profile** saves the ICC file.
 - **Install & Apply** installs it on the computer running the Patch Companion and applies it to that display. On Windows, the Companion's Profile Loader also turns on **Use my settings for this device** in Color Management.
 - **Profile Check** shows how well the profile fits the measurements: average, median, 95th percentile and peak ΔE, and the patches with the largest errors.
-- Windows HDR cLUT profiles can be **fine-tuned** with extra measurement passes.
+- Windows HDR cLUT profiles can be **fine-tuned** with extra measurement passes. A fine tune or a closed-loop refinement keeps the white point the profile was made for, whatever the White Point setting is now.
 - A profile can be turned into a 3D LUT, which then appears in the [3D LUT](3D-LUT) workspace.
 
 ## Profile categories

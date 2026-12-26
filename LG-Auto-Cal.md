@@ -47,11 +47,11 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
    | **Thorough** | Dark Detail, then a fine tune with 96 colours at 25%, 50% and 75% stimulus | Dark Detail, the Tone Mapping Shadow Fix, then a fine tune with 98 colours from 25% stimulus up to the brightest level the TV can show |
    | **Advanced** | Shows the separate settings below | The same |
 
-   In SDR, Standard takes about 5 minutes longer than Fast, and Thorough about 30 minutes longer than Standard. In HDR10, Standard takes about 20 minutes longer than Fast, and Thorough about 45 minutes longer than Standard. Dolby Vision has Standard, and Thorough, which adds Dark Detail.
+   In SDR, Standard takes about 5 minutes longer than Fast, and Thorough about 30 minutes longer than Standard. In HDR10, Standard takes about 20 minutes longer than Fast, and Thorough about 45 minutes longer than Standard. Dolby Vision has two levels, and both include the Tone Mapping Shadow Fix. Thorough also runs Dark Detail, which adds about 20 minutes.
 
    The separate settings are:
    - **Dark Detail** measures extra patches in the dark end instead of interpolating them. Adds about 20 minutes.
-   - **Tone Mapping Shadow Fix** (HDR10 only) corrects the brightness error the TV's tone mapping adds, from 5% grey up to where its highlight roll-off starts. Adds about 5 minutes.
+   - **Tone Mapping Shadow Fix** (HDR10) corrects the brightness error the TV's tone mapping adds, from 5% grey up to where its highlight roll-off starts. Adds about 5 minutes. In Dolby Vision it is always on. See [Shadow fix in Dolby Vision](#shadow-fix-in-dolby-vision).
    - **DV patch range** (Dolby Vision only) sets the code range of the calibration patches. See [Dolby Vision patch range](#dolby-vision-patch-range).
    - **3D LUT builder** (HDR10) and **3D LUT profiling** (SDR) set how the 3D LUT is made. **Matrix + Fine tune** is recommended for both, and **Matrix + Thorough fine tune** measures more colours. See [Matrix + Fine tune](#matrix--fine-tune).
      - HDR10 also offers **Matrix only** (5 patches), which is faster and leaves saturated colours dimmer than their target.
@@ -66,12 +66,12 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
 11. **Set the TV:** with the wizard still open, adjust the picture settings the calibration should be built on. See [Recommended settings](Recommended-Settings#lg-tv-picture-settings). In SDR the wizard shows the live luminance of 100% white: set OLED Pixel Brightness (or Backlight) until it reads your target peak. After calibration 100% white usually lands about 15% lower, so set it a little above your goal.
 12. **Start:** set the **Target ΔE** and click **Start**. The calibration runs on its own:
     - **Greyscale:** white balance and gamma on 26 points in SDR or 20 in HDR, first the upper range, then the shadows from low to high. The closest result is kept where the target cannot be reached.
-    - **Colour:** the profiling patches are measured, then the 3D LUT (or Dolby Vision configuration) is uploaded and verified by the TV.
-    - **Tone map** (HDR10), then the Tone Mapping Shadow Fix if you chose it.
+    - **Colour:** the profiling patches are measured, then the 3D LUT (or Dolby Vision configuration) is uploaded and verified by the TV. While a 3D LUT is being built, a live cube takes the place of the CIE chart. Small dots are the grid of the LUT on the TV, and a line shows how far the LUT moves each one. Larger dots are the measured colours, with a ring that is green under 1 ΔE 2000, orange under 3 and red beyond. Drag to rotate it and double-click to reset the view.
+    - **Tone map** (HDR10), then the Tone Mapping Shadow Fix if you chose it. Dolby Vision runs the shadow fix last.
     - **Fine tune**, if you chose it: colours are measured through the 3D LUT and the LUT is corrected. This is the last step.
 
     One card shows the whole run: the list of steps, what is being measured, a progress bar and a short note about the step. The charts do not move during the Tone Mapping Shadow Fix; the card shows how each grey measures against its target.
-13. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after. An OLED first rests on black for 90 seconds, and again for 25 seconds between the greyscale and the ColorChecker, because it reads dark greys too bright right after bright patches. The run card counts the time down, and **Start readings now** skips it.
+13. **Post-cal report:** the display is measured again, and you can generate a report comparing before and after. An OLED first rests on black for 90 seconds in SDR or 120 seconds in HDR10 and Dolby Vision, and again for 25 seconds between the greyscale and the ColorChecker, because it reads dark greys too bright right after bright patches. The run card counts the time down, and **Start readings now** skips it.
 14. **Apply to all inputs:** the calibration belongs to the picture mode on the HDMI input in use. To use it on every input, click **Apply to All Inputs** on the finish screen. The TV copies the picture mode's settings to the same mode on every other input, replacing what they held, and its answer appears next to the button. This works on 2021 and newer TVs. On other sets, open the TV's advanced picture settings for the mode and choose **Apply to all inputs**.
 
 **Stop** ends the run at any time. A run survives reloading the web page, so you can close the browser and check back later. Your browser asks for confirmation before it closes or reloads the page during a run.
@@ -81,7 +81,7 @@ Full Auto Cal calibrates greyscale and then colour in one pass. What the colour 
 The other buttons in the Auto Cal group run a single stage:
 
 - **Greyscale:** white balance and gamma only. The wizard asks for the display type, the white point, the display use and the gamma target, then the reset, as in Full Auto Cal. There is no pre-cal report and no colour stage.
-- **3D LUT:** colour only; greyscale should already be calibrated. You choose the builder or profiling method, as in Full Auto Cal, or **Imported .cube** to upload a 3D LUT you already have without measuring. **Export cube size** sets the size of the copy kept for download (17³ or 33³); the TV always gets the size it uses.
+- **3D LUT:** colour only; greyscale should already be calibrated. Under **Profiling method** you choose how the LUT is made, as in Full Auto Cal, or **Imported .cube** to upload a 3D LUT you already have without measuring. **Export cube size** sets the size of the copy kept for download (17³ or 33³); the TV always gets the size it uses.
 - **DV Config** (Dolby Vision, in place of 3D LUT): measures black, white, red, green and blue, and writes the TV's Dolby Vision configuration.
 - **Tone Map** (HDR): measures 100% white with a short flash, so the panel does not heat up, and writes the HDR tone map. **Shadow Fix** on the same tab runs the Tone Mapping Shadow Fix on its own, for a picture mode that is already calibrated: it reloads that calibration, measures the 5 to 65% greys, corrects the tone curve and saves it. Allow about 5 to 10 minutes.
 
@@ -126,6 +126,16 @@ The bright patches of a fine tune leave an OLED reading high near black for a fe
 In HDR10, very bright and fully saturated red can stay off by about 6 ΔE 2000, because the panel cannot make that red bright enough. The ColorChecker and saturation series do not go that bright. Matrix + Fine tune has not been tested on a tandem OLED (LG G5, G6 and the 77 and 83 inch C6).
 
 To run the same correction on a 3D LUT you already have, see [Fine tuning a 3D LUT](LG-TV-Control#fine-tuning-a-3d-lut).
+
+## Shadow fix in Dolby Vision
+
+A Dolby Vision Full Auto Cal ends with the Tone Mapping Shadow Fix, because the TV's own tone mapping can leave the dark and middle greys a few percent off after the greyscale calibration:
+
+1. An OLED rests on black for 2 minutes, so that dark greys read correctly.
+2. **Map Mode** is set to Absolute, and the greys from 5% to 65% are measured.
+3. The greyscale calibration is corrected and uploaded, and the greys are measured again. **Map Mode** stays on Absolute, which the after readings use too.
+
+It adds about 7 minutes. On an LG C2 in Filmmaker mode the average luminance error of these greys went from 3.2% to 0.4%. If you stop it, the calibrated greyscale from before the fix goes back on the TV.
 
 ## Dolby Vision patch range
 

@@ -64,7 +64,7 @@ Use D65 unless you have a reason not to. If your display measures D65 but looks 
 | Max Luma / Min Luma | 1000 / 0.005 nits, or **Use display peak & black** |
 | MaxCLL / MaxFALL | 1000 / 400 |
 
-When Dolby Vision is selected, PGenerator+ sets the HDMI format itself (RGB, 8-bit, Full range, as Dolby Vision is tunnelled). Auto Cal switches the map mode for you: Absolute for the before report, Relative for the calibration.
+When Dolby Vision is selected, PGenerator+ sets the HDMI format itself (RGB, 8-bit, Full range, as Dolby Vision is tunnelled). Auto Cal switches the map mode for you: Absolute for the before report, Relative for the calibration, then Absolute for the shadow fix and the after report.
 
 ## Measurement settings
 
@@ -120,7 +120,7 @@ After the calibration, 100% white usually lands about 15% lower than the value y
 | **3D LUT builder or profiling** | [Matrix + Fine tune](LG-Auto-Cal#matrix--fine-tune) for SDR and HDR10. Dolby Vision always uses a 5-patch configuration. |
 | **Target ΔE** | 0.5 ΔE ITP. The closest result is kept if it cannot be reached. |
 | **Dark Detail** | On if shadow accuracy matters to you. Adds about 20 minutes. |
-| **Tone Mapping Shadow Fix** | HDR10: on. Adds about 5 minutes. |
+| **Tone Mapping Shadow Fix** | HDR10: on. Adds about 5 minutes. Dolby Vision always runs it. |
 | **Pre-cal and post-cal reports** | On for a first calibration, so you can see what changed. |
 | **Apply to All Inputs** | After you are happy with the result, so every HDMI input uses the calibration. |
 
